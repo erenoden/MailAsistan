@@ -276,6 +276,27 @@
       els.errorBox.classList.add('hidden');
     }
 
+    async function callGeminiModel(modelName, apiKey, systemInstruction, turkishText) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: 'user', parts: [{ text: turkishText }] }],
+          generationConfig: {
+            temperature: 0.3,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error?.message || 'API isteği başarısız oldu.');
+      }
+      return data;
+    }
+
     els.generateBtn.addEventListener('click', async () => {
       hideError();
       const apiKey = (localStorage.getItem(STORAGE_KEY) || '').trim();
@@ -319,23 +340,21 @@ Respond ONLY in valid JSON with this exact schema:
       els.btnText.textContent = 'Hazırlanıyor...';
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: [{ role: 'user', parts: [{ text: turkishText }] }],
-            generationConfig: {
-              temperature: 0.3,
-              responseMimeType: 'application/json'
-            }
-          })
-        });
+        const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3-flash', 'gemini-2.5-flash-lite'];
+        let data = null;
+        let lastError = null;
 
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error?.message || 'API isteği başarısız oldu.');
+        for (const modelName of modelsToTry) {
+          try {
+            data = await callGeminiModel(modelName, apiKey, systemInstruction, turkishText);
+            if (data) break;
+          } catch (e) {
+            lastError = e;
+          }
+        }
+
+        if (!data) {
+          throw lastError || new Error('Uygun model bulunamadı.');
         }
 
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;

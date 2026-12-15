@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mailpro-v2';
+const CACHE_NAME = 'mailpro-v3';
 const ASSETS = [
   './',
   './index.html',
