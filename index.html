@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#059669" />
+  <title>MailPro — Kurumsal İngilizce E-Posta Asistanı</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Üst Başlık (Ortak Hesap Tasarım Dili) -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight tracking-tight">MailPro</h1>
+          <p class="text-xs text-slate-500">Kurumsal İngilizce E-Posta Asistanı</p>
+        </div>
+      </div>
+
+      <button id="openSettingsBtn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border">
+        <span id="apiStatusDot" class="w-2 h-2 rounded-full"></span>
+        <span id="apiStatusText">API Ayarları</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- Giriş Kartı -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="recipientInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Alıcı Hitabı (İsteğe Bağlı)</label>
+          <input id="recipientInput" type="text" placeholder="Örn: Asano-san, Marie, Dear Sir/Madam"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all" />
+        </div>
+
+        <div>
+          <label for="toneSelect" class="block text-xs font-semibold text-slate-600 mb-1.5">Yazışma Tonu</label>
+          <select id="toneSelect"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all">
+            <option value="formal_audit">Çok Resmi (Denetim / Sertifikasyon / Kurum)</option>
+            <option value="polite_reminder">Nazik Hatırlatma & Takip (Müşteri / Üretici)</option>
+            <option value="concise_team">Kısa ve Net (Uluslararası Ekip İçi)</option>
+            <option value="apology_delay">Gecikme / Düzeltme Bilgilendirmesi</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="turkishInput" class="block text-xs font-semibold text-slate-600">Türkçe Mesajın veya Notun</label>
+          <button id="clearInputBtn" type="button" class="text-xs text-slate-400 hover:text-slate-600 font-medium transition-colors">Temizle</button>
+        </div>
+        <textarea id="turkishInput" rows="4" placeholder="Örn: Eksik kalan izlenebilirlik belgelerini Cuma günü mesai bitimine kadar paylaşabilirseniz sertifika onay sürecini başlatabiliriz."
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-y"></textarea>
+      </div>
+
+      <!-- Hızlı Şablon Etiketleri -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <span class="text-[11px] font-medium text-slate-400 mr-1">Hızlı Örnek:</span>
+        <button type="button" data-sample="Eksik belgeleri Cuma gününe kadar iletmenizi rica ederiz, aksi halde dosya incelemesini beklemeye alacağız." class="sample-chip text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors">Eksik Evrak</button>
+        <button type="button" data-sample="Ekteki COI taslağını kontrol edip onayınızı paylaşabilir misiniz?" class="sample-chip text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors">COI Onayı</button>
+        <button type="button" data-sample="Denetim planı ve tarihleriyle ilgili geri dönüşünüzü bekliyoruz." class="sample-chip text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors">Denetim Tarihi</button>
+      </div>
+
+      <button id="generateBtn" type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+        <svg id="btnIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span id="btnText">İngilizce Maile Dönüştür</span>
+      </button>
+    </section>
+
+    <!-- Hata Kutusu -->
+    <div id="errorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-700 flex items-start gap-2.5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 mt-0.5 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div id="errorText" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Sonuç Kartı -->
+    <section id="resultSection" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden transition-all">
+      <div class="bg-slate-50/80 border-b border-slate-200/80 px-5 py-3.5 flex items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Hazırlanan E-Posta
+        </span>
+        <div class="flex items-center gap-2">
+          <button id="copyAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span id="copyAllText">Tümünü Kopyala</span>
+          </button>
+          <a id="mailtoLink" href="#" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">
+            Mail Uygulamasında Aç
+          </a>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- Konu Satırı -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Subject (Konu)</span>
+            <p id="outputSubject" class="text-sm font-semibold text-slate-900 mt-0.5 select-all"></p>
+          </div>
+          <button id="copySubjectBtn" type="button" title="Konuyu Kopyala" class="shrink-0 p-2 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+
+        <!-- E-Posta Gövdesi -->
+        <div>
+          <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">E-Posta Metni</span>
+          <div id="outputBody" class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 text-sm text-slate-800 whitespace-pre-line leading-relaxed select-all"></div>
+        </div>
+
+        <!-- Türkçe Geri Çeviri / Kontrol Notu -->
+        <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+          <span class="block text-[11px] font-bold text-emerald-800 mb-1">Türkçe Anlam Kontrolü</span>
+          <p id="outputBackTranslation" class="text-xs text-emerald-900/90 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-400">
+    API anahtarınız yalnızca bu tarayıcının yerel hafızasında saklanır; GitHub veya harici sunuculara gönderilmez.
+  </footer>
+
+  <!-- API & İmza Ayarları Modalı -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">API ve İmza Ayarları</h2>
+        <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Google Gemini API Anahtarı</label>
+          <input id="apiKeyInput" type="password" placeholder="AIzaSy..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-emerald-500" />
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+            Anahtarınız <code class="bg-slate-100 px-1 rounded">localStorage</code> içinde sadece cihazınızda tutulur.
+          </p>
+        </div>
+
+        <div>
+          <label for="signatureInput" class="block text-xs font-semibold text-slate-700 mb-1">Varsayılan Kapanış İmzası (İsteğe Bağlı)</label>
+          <textarea id="signatureInput" rows="3" placeholder="Best regards,&#10;Eren Öden"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-emerald-500"></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 gap-2">
+        <button id="deleteKeyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
+          Anahtarı Sil
+        </button>
+        <button id="saveSettingsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">
+          Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mailpro_gemini_api_key';
+    const SIGNATURE_KEY = 'mailpro_user_signature';
+
+    const els = {
+      openSettingsBtn: document.getElementById('openSettingsBtn'),
+      closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+      settingsModal: document.getElementById('settingsModal'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      signatureInput: document.getElementById('signatureInput'),
+      saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+      deleteKeyBtn: document.getElementById('deleteKeyBtn'),
+      apiStatusDot: document.getElementById('apiStatusDot'),
+      apiStatusText: document.getElementById('apiStatusText'),
+      recipientInput: document.getElementById('recipientInput'),
+      toneSelect: document.getElementById('toneSelect'),
+      turkishInput: document.getElementById('turkishInput'),
+      clearInputBtn: document.getElementById('clearInputBtn'),
+      generateBtn: document.getElementById('generateBtn'),
+      btnText: document.getElementById('btnText'),
+      errorBox: document.getElementById('errorBox'),
+      errorText: document.getElementById('errorText'),
+      resultSection: document.getElementById('resultSection'),
+      outputSubject: document.getElementById('outputSubject'),
+      outputBody: document.getElementById('outputBody'),
+      outputBackTranslation: document.getElementById('outputBackTranslation'),
+      copyAllBtn: document.getElementById('copyAllBtn'),
+      copyAllText: document.getElementById('copyAllText'),
+      copySubjectBtn: document.getElementById('copySubjectBtn'),
+      mailtoLink: document.getElementById('mailtoLink')
+    };
+
+    function updateApiStatus() {
+      const key = localStorage.getItem(STORAGE_KEY);
+      if (key && key.trim().length > 10) {
+        els.openSettingsBtn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-emerald-50/70 border-emerald-200 text-emerald-800 hover:bg-emerald-100/70';
+        els.apiStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        els.apiStatusText.textContent = 'API Hazır';
+      } else {
+        els.openSettingsBtn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100';
+        els.apiStatusDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        els.apiStatusText.textContent = 'API Anahtarı Gerekli';
+      }
+    }
+
+    function openModal() {
+      els.apiKeyInput.value = localStorage.getItem(STORAGE_KEY) || '';
+      els.signatureInput.value = localStorage.getItem(SIGNATURE_KEY) || 'Best regards,\nEren Öden';
+      els.settingsModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      els.settingsModal.classList.add('hidden');
+    }
+
+    els.openSettingsBtn.addEventListener('click', openModal);
+    els.closeSettingsBtn.addEventListener('click', closeModal);
+    els.settingsModal.addEventListener('click', (e) => {
+      if (e.target === els.settingsModal) closeModal();
+    });
+
+    els.saveSettingsBtn.addEventListener('click', () => {
+      const val = els.apiKeyInput.value.trim();
+      const sig = els.signatureInput.value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEY, val);
+      }
+      localStorage.setItem(SIGNATURE_KEY, sig);
+      updateApiStatus();
+      closeModal();
+    });
+
+    els.deleteKeyBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      els.apiKeyInput.value = '';
+      updateApiStatus();
+      closeModal();
+    });
+
+    els.clearInputBtn.addEventListener('click', () => {
+      els.turkishInput.value = '';
+      els.turkishInput.focus();
+    });
+
+    document.querySelectorAll('.sample-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        els.turkishInput.value = btn.getAttribute('data-sample');
+        els.turkishInput.focus();
+      });
+    });
+
+    function showError(msg) {
+      els.errorText.textContent = msg;
+      els.errorBox.classList.remove('hidden');
+    }
+
+    function hideError() {
+      els.errorBox.classList.add('hidden');
+    }
+
+    els.generateBtn.addEventListener('click', async () => {
+      hideError();
+      const apiKey = (localStorage.getItem(STORAGE_KEY) || '').trim();
+      if (!apiKey) {
+        openModal();
+        showError('Devam etmek için önce Google AI Studio üzerinden aldığınız Gemini API anahtarını girmelisiniz.');
+        return;
+      }
+
+      const turkishText = els.turkishInput.value.trim();
+      if (!turkishText) {
+        showError('Lütfen İngilizce e-postaya dönüştürmek istediğiniz Türkçe metni yazın.');
+        return;
+      }
+
+      const recipient = els.recipientInput.value.trim();
+      const tone = els.toneSelect.value;
+      const savedSignature = (localStorage.getItem(SIGNATURE_KEY) || '').trim();
+
+      const toneDescriptions = {
+        formal_audit: 'Highly formal, authoritative yet polite international business and certification/audit compliance English.',
+        polite_reminder: 'Polite, constructive, and professional follow-up or reminder English for clients or suppliers.',
+        concise_team: 'Clear, concise, and professional internal corporate English for international colleagues.',
+        apology_delay: 'Diplomatic, courteous, and solution-oriented corporate English addressing a delay or correction.'
+      };
+
+      const systemInstruction = `You are an executive bilingual corporate communication assistant specializing in international certification, audit, and business correspondence.
+Convert the user's Turkish note into a polished, natural, idiomatic English business email.
+Tone requirement: ${toneDescriptions[tone]}
+Recipient salutation hint: ${recipient ? recipient : 'Use an appropriate formal salutation (e.g., Dear Sir/Madam, or Dear Partner,)'}
+Signature instruction: ${savedSignature ? 'End the email with this exact signature block:\n' + savedSignature : 'End with an appropriate formal sign-off (e.g., Best regards,)'}
+
+Respond ONLY in valid JSON with this exact schema:
+{
+  "subject": "Concise professional English email subject line",
+  "body": "Full English email body including salutation and sign-off",
+  "backTranslation": "Accurate Turkish summary/back-translation of the generated English email so the user can verify the exact nuance"
+}`;
+
+      els.generateBtn.disabled = true;
+      els.btnText.textContent = 'Hazırlanıyor...';
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: 'user', parts: [{ text: turkishText }] }],
+            generationConfig: {
+              temperature: 0.3,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error?.message || 'API isteği başarısız oldu.');
+        }
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Modelden boş yanıt döndü.');
+
+        const parsed = JSON.parse(rawText);
+        els.outputSubject.textContent = parsed.subject || '';
+        els.outputBody.textContent = parsed.body || '';
+        els.outputBackTranslation.textContent = parsed.backTranslation || '';
+
+        const mailtoHref = `mailto:?subject=${encodeURIComponent(parsed.subject || '')}&body=${encodeURIComponent(parsed.body || '')}`;
+        els.mailtoLink.setAttribute('href', mailtoHref);
+
+        els.resultSection.classList.remove('hidden');
+        els.resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        showError('Hata: ' + err.message);
+      } finally {
+        els.generateBtn.disabled = false;
+        els.btnText.textContent = 'İngilizce Maile Dönüştür';
+      }
+    });
+
+    els.copySubjectBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(els.outputSubject.textContent);
+    });
+
+    els.copyAllBtn.addEventListener('click', () => {
+      const fullText = `Subject: ${els.outputSubject.textContent}\n\n${els.outputBody.textContent}`;
+      navigator.clipboard.writeText(fullText).then(() => {
+        els.copyAllText.textContent = 'Kopyalandı!';
+        setTimeout(() => { els.copyAllText.textContent = 'Tümünü Kopyala'; }, 1800);
+      });
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    updateApiStatus();
+  </script>
+</body>
+</html>
