@@ -1,6 +1,6 @@
 {
-  "name": "MailPro — Kurumsal İngilizce E-Posta Asistanı",
-  "short_name": "MailPro",
+  "name": "MailAsistan — Kurumsal İngilizce E-Posta Asistanı",
+  "short_name": "MailAsistan",
   "description": "Türkçe notları kurumsal İngilizce e-postalara dönüştüren tarayıcı tabanlı asistan.",
   "start_url": "./index.html",
   "display": "standalone",
