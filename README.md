@@ -6,9 +6,4 @@ Günlük Türkçe notlarınızı uluslararası yazışma standartlarına uygun, 
 - **Tam Güvenlik (Sıfır Sunucu):** Gemini API anahtarınız kod içinde yer almaz; yalnızca kullandığınız cihazın tarayıcı hafızasında (`localStorage`) saklanır.
 - **Kurumsal Ton Seçenekleri:** Resmi denetim/sertifikasyon dili, nazik hatırlatma, ekip içi kısa bilgilendirme ve gecikme/düzeltme tonları.
 - **Türkçe Anlam Kontrolü:** Oluşturulan İngilizce metnin nüansını doğrulamanız için otomatik Türkçe geri çeviri özeti sunar.
-- **PWA Desteği:** Telefon ana ekranına uygulama olarak eklenebilir.
-
-## Kurulum (GitHub Pages)
-1. Bu klasördeki tüm dosyaları GitHub deponuza yükleyin.
-2. **Settings > Pages** bölümünden `main` dalını seçip kaydedin.
-3. Açılan sayfada sağ üstteki **API Anahtarı Gerekli** butonuna tıklayıp kendi Google Gemini API anahtarınızı ve varsayılan imzanızı kaydedin.
+- **iOS ve Android PWA Desteği:** PNG uygulama ikonları (`icon-180.png` ve `icon-512.png`) ile telefon ana ekranına sorunsuz eklenir.

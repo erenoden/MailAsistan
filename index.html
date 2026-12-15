@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MailPro" />
   <title>MailPro — Kurumsal İngilizce E-Posta Asistanı</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +24,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900">
 
-  <!-- Üst Başlık (Ortak Hesap Tasarım Dili) -->
   <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -41,10 +43,8 @@
     </div>
   </header>
 
-  <!-- Ana İçerik -->
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
 
-    <!-- Giriş Kartı -->
     <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
@@ -74,7 +74,6 @@
           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all resize-y"></textarea>
       </div>
 
-      <!-- Hızlı Şablon Etiketleri -->
       <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
         <span class="text-[11px] font-medium text-slate-400 mr-1">Hızlı Örnek:</span>
         <button type="button" data-sample="Eksik belgeleri Cuma gününe kadar iletmenizi rica ederiz, aksi halde dosya incelemesini beklemeye alacağız." class="sample-chip text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 font-medium transition-colors">Eksik Evrak</button>
@@ -89,13 +88,11 @@
       </button>
     </section>
 
-    <!-- Hata Kutusu -->
     <div id="errorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs text-rose-700 flex items-start gap-2.5">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 mt-0.5 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <div id="errorText" class="leading-relaxed"></div>
     </div>
 
-    <!-- Sonuç Kartı -->
     <section id="resultSection" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden transition-all">
       <div class="bg-slate-50/80 border-b border-slate-200/80 px-5 py-3.5 flex items-center justify-between gap-2">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
@@ -114,7 +111,6 @@
       </div>
 
       <div class="p-5 sm:p-6 space-y-4">
-        <!-- Konu Satırı -->
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Subject (Konu)</span>
@@ -125,13 +121,11 @@
           </button>
         </div>
 
-        <!-- E-Posta Gövdesi -->
         <div>
           <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">E-Posta Metni</span>
           <div id="outputBody" class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 text-sm text-slate-800 whitespace-pre-line leading-relaxed select-all"></div>
         </div>
 
-        <!-- Türkçe Geri Çeviri / Kontrol Notu -->
         <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
           <span class="block text-[11px] font-bold text-emerald-800 mb-1">Türkçe Anlam Kontrolü</span>
           <p id="outputBackTranslation" class="text-xs text-emerald-900/90 leading-relaxed"></p>
@@ -141,12 +135,10 @@
 
   </main>
 
-  <!-- Alt Bilgi -->
   <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-5 text-center text-xs text-slate-400">
     API anahtarınız yalnızca bu tarayıcının yerel hafızasında saklanır; GitHub veya harici sunuculara gönderilmez.
   </footer>
 
-  <!-- API & İmza Ayarları Modalı -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">

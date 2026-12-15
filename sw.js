@@ -1,9 +1,10 @@
-const CACHE_NAME = 'mailpro-v1';
+const CACHE_NAME = 'mailpro-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon-180.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
